@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\D\\Biosphere\\Self\\engine\\portal_guard.py\"",
+            "timeout": 5,
+            "environment": {
+              "PORTAL_CLONE_DIR": "C:\\D\\Biosphere\\Projects\\test-fbd3c13fe07e__worktrees\\59850784fb0e"
+            }
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"C:\\D\\Biosphere\\Self\\engine\\portal_hook.py\" \"C:\\D\\Biosphere\\Self\\storage\\biosphere.db\" \"59850784fb0e\" \"root\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
